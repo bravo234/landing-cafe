@@ -1,0 +1,204 @@
+/* =========================================================
+   CERRO TOSTADO · paleta inspirada en las casas de Valparaíso
+   ========================================================= */
+:root {
+  --tinta: #1B3B6F;      /* azul porteño */
+  --ascensor: #F2B807;   /* amarillo de los ascensores */
+  --fachada: #E5737F;    /* rosa de las casas */
+  --calamina: #2F7D6D;   /* verde de las planchas de zinc */
+  --niebla: #EAF0EE;     /* fondo: la camanchaca de la mañana */
+  --texto: #1B2430;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --cuerpo: "Work Sans", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--niebla);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a { color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--ascensor); outline-offset: 3px; }
+
+/* Enlace para saltar al contenido (visible solo con teclado) */
+.saltar { position: absolute; left: -999px; top: 0; background: var(--tinta); color: white; padding: 0.6rem 1rem; z-index: 10; }
+.saltar:focus { left: 1rem; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 0.95; color: var(--tinta); }
+h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; }
+
+/* ===== Cabecera ===== */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+}
+.marca {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 0.85;
+  color: var(--tinta);
+  text-decoration: none;
+  border-left: 6px solid var(--fachada);
+  padding-left: 0.6rem;
+}
+.cabecera ul { display: flex; gap: clamp(1rem, 3vw, 2.25rem); list-style: none; }
+.cabecera nav a { text-decoration: none; font-weight: 500; }
+.cabecera nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ===== Hero ===== */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: 2rem;
+  padding: clamp(2rem, 6vw, 5rem) 0 0 clamp(1.25rem, 5vw, 4rem);
+}
+.hero__texto { padding-bottom: clamp(2rem, 6vw, 5rem); max-width: 34rem; }
+.hero h1 {
+  font-size: clamp(3.4rem, 8.5vw, 7rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+.hero p { font-size: 1.15rem; max-width: 30rem; }
+.hero__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; margin-top: 2rem; }
+
+.hero__cerro { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; }
+.hero__cerro svg { width: 100%; height: auto; display: block; }
+.hero__nota {
+  align-self: flex-end;
+  max-width: 17rem;
+  font-size: 0.88rem;
+  color: #45505e;
+  padding-right: clamp(1.25rem, 5vw, 4rem);
+  border-left: 3px solid var(--ascensor);
+  padding-left: 0.75rem;
+}
+
+/* El ascensor sube y baja por el riel (de abajo-izq a arriba-der) */
+.ascensor { animation: subir 9s ease-in-out infinite alternate; }
+@keyframes subir {
+  from { transform: translate(58px, 418px) rotate(-47.6deg); }
+  to   { transform: translate(222px, 238px) rotate(-47.6deg); }
+}
+
+.boton {
+  display: inline-block;
+  background: var(--tinta);
+  color: white;
+  font: 600 1rem var(--cuerpo);
+  padding: 0.95rem 1.6rem;
+  border: none;
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 var(--ascensor);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.boton:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ascensor); }
+.boton:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ascensor); }
+.enlace { font-weight: 600; text-underline-offset: 4px; }
+
+/* ===== Secciones ===== */
+.seccion { padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 4rem); }
+.seccion__intro { margin: 0.75rem 0 3rem; max-width: 36rem; }
+
+#cafes { background: white; }
+
+/* ===== Etiquetas de carga ===== */
+.etiquetas { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; }
+.etiqueta {
+  position: relative;
+  background: var(--niebla);
+  padding: 2.25rem 1.75rem 1.75rem;
+  border-top: 14px solid var(--color);
+  /* esquinas superiores cortadas, como una etiqueta de equipaje */
+  clip-path: polygon(14% 0, 86% 0, 100% 8%, 100% 100%, 0 100%, 0 8%);
+}
+/* el ojal de la etiqueta */
+.etiqueta::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: inset 0 0 0 3px var(--color);
+}
+.etiqueta h3 { font-size: 2.1rem; font-weight: 800; margin-top: 0.75rem; }
+.etiqueta__finca { color: #45505e; margin: 0.3rem 0 1.25rem; }
+.etiqueta dl { display: grid; gap: 0.6rem; border-top: 1px dashed #9aa5ad; padding-top: 1rem; }
+.etiqueta dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
+.etiqueta dt { color: #5c6670; font-size: 0.92rem; }
+.etiqueta dd { font-weight: 500; }
+.etiqueta__precio { font-family: var(--display); font-size: 2rem; font-weight: 800; color: var(--tinta); margin-top: 1.5rem; }
+.etiqueta__precio span { font-family: var(--cuerpo); font-size: 0.9rem; font-weight: 400; color: #5c6670; margin-left: 0.25rem; }
+
+/* ===== Suscripción ===== */
+.suscripcion {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  background: var(--tinta);
+  color: var(--niebla);
+}
+.suscripcion h2 { color: var(--ascensor); margin-bottom: 1.25rem; }
+.suscripcion__texto p { max-width: 28rem; }
+
+.armador { display: grid; gap: 1.75rem; }
+.armador fieldset { border: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.armador legend { font-family: var(--display); font-size: 1.4rem; font-weight: 600; color: white; margin-bottom: 0.7rem; }
+.armador label {
+  position: relative;
+  padding: 0.6rem 1rem;
+  border: 2px solid rgb(234 240 238 / 0.35);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.armador input { position: absolute; opacity: 0; pointer-events: none; }
+.armador label:has(input:checked) { background: var(--niebla); color: var(--tinta); border-color: var(--niebla); font-weight: 600; }
+.armador label:has(input:focus-visible) { outline: 3px solid var(--ascensor); outline-offset: 2px; }
+.armador label:hover { border-color: var(--niebla); }
+
+.resumen { border-top: 2px solid rgb(234 240 238 / 0.35); padding-top: 1.25rem; }
+.resumen__envio { font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: white; }
+.resumen__envio span { font-size: 3.2rem; font-weight: 900; color: var(--ascensor); margin-right: 0.3rem; }
+.resumen__detalle { font-size: 0.95rem; opacity: 0.85; }
+.armador .boton { justify-self: start; background: var(--ascensor); color: var(--tinta); box-shadow: 5px 5px 0 var(--fachada); }
+.armador .boton:hover { box-shadow: 7px 7px 0 var(--fachada); }
+.confirmacion { min-height: 1.6em; color: var(--ascensor); font-weight: 500; }
+
+/* ===== Visita ===== */
+.visita__grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin-top: 2rem; max-width: 52rem; }
+address { font-style: normal; font-size: 1.15rem; line-height: 1.7; }
+.horario { display: grid; gap: 0.8rem; }
+.horario div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #c4cfcc; padding-bottom: 0.6rem; }
+.horario dt { font-weight: 600; }
+
+.pie { padding: 2rem clamp(1.25rem, 5vw, 4rem); font-size: 0.9rem; border-top: 1px solid #c4cfcc; }
+
+/* ===== Responsive ===== */
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-right: clamp(1.25rem, 5vw, 4rem); }
+  .hero__texto { padding-bottom: 0; }
+  .hero__cerro { margin-right: calc(-1 * clamp(1.25rem, 5vw, 4rem)); }
+  .suscripcion { grid-template-columns: 1fr; }
+  .cabecera ul { gap: 1rem; font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascensor { animation: none; transform: translate(140px, 328px) rotate(-47.6deg); }
+  .boton { transition: none; }
+}

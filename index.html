@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerro Tostado · Café de especialidad tostado en Valparaíso</title>
+  <meta name="description" content="Tostaduría de café de especialidad en el Cerro Alegre de Valparaíso. Tostamos cada martes y despachamos a todo Chile." />
+  <!-- Open Graph: cómo se ve el enlace al compartirlo en redes -->
+  <meta property="og:title" content="Cerro Tostado · Café tostado en Valparaíso" />
+  <meta property="og:description" content="Tostamos cada martes en el cerro. Suscríbete y recibe café fresco en tu casa." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1B3B6F" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a href="#" class="marca" aria-label="Cerro Tostado, inicio">Cerro<br />Tostado</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#cafes">Cafés</a></li>
+        <li><a href="#suscripcion">Suscripción</a></li>
+        <li><a href="#visita">Visítanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO: el cerro de casas y el ascensor ===== -->
+    <section class="hero">
+      <div class="hero__texto">
+        <h1>Café tostado en el cerro, cada martes.</h1>
+        <p>
+          Compramos granos a fincas pequeñas, los tostamos en un local del Cerro Alegre
+          y te los mandamos a casa antes de que pierdan el aroma.
+        </p>
+        <div class="hero__acciones">
+          <a class="boton" href="#suscripcion">Armar mi suscripción</a>
+          <a class="enlace" href="#cafes">Ver los cafés de esta semana</a>
+        </div>
+      </div>
+
+      <figure class="hero__cerro" aria-hidden="true">
+        <figcaption class="hero__nota">Ascensor Concepción, 1883. El tostador queda a dos cuadras de la estación de arriba.</figcaption>
+        <svg viewBox="0 0 520 440" role="img">
+          <!-- cerro -->
+          <path d="M0 440 L0 300 Q120 230 230 170 Q330 110 420 70 L520 40 L520 440 Z" fill="#2F7D6D" />
+          <!-- riel del ascensor -->
+          <line x1="30" y1="440" x2="236" y2="214" stroke="#1B3B6F" stroke-width="6" />
+          <line x1="46" y1="440" x2="250" y2="222" stroke="#1B3B6F" stroke-width="6" />
+          <rect x="214" y="200" width="44" height="14" fill="#1B3B6F" />
+          <!-- casas (fila baja) -->
+          <g class="casas">
+                        <rect x="230" y="280" width="60" height="100" fill="#F2B807" /><polygon points="226,280 260,256 294,280" fill="#1B3B6F" />
+            <rect x="300" y="250" width="80" height="130" fill="#EAF0EE" /><polygon points="296,250 340,220 384,250" fill="#E5737F" />
+            <rect x="390" y="230" width="62" height="150" fill="#1B3B6F" /><polygon points="386,230 421,204 456,230" fill="#F2B807" />
+            <rect x="460" y="210" width="60" height="170" fill="#E5737F" />
+            <!-- fila alta -->
+            <rect x="260" y="160" width="58" height="70" fill="#E5737F" /><polygon points="256,160 289,138 322,160" fill="#EAF0EE" />
+            <rect x="330" y="130" width="70" height="90" fill="#F2B807" /><polygon points="326,130 365,104 404,130" fill="#1B3B6F" />
+            <rect x="410" y="100" width="56" height="100" fill="#EAF0EE" /><polygon points="406,100 438,78 470,100" fill="#E5737F" />
+            <rect x="472" y="80" width="48" height="110" fill="#1B3B6F" />
+            <!-- ventanas -->
+            <g fill="#1B2430" opacity=".85">
+                            <rect x="248" y="300" width="12" height="18" /><rect x="268" y="300" width="12" height="18" />
+              <rect x="318" y="272" width="14" height="22" /><rect x="348" y="272" width="14" height="22" /><rect x="318" y="316" width="14" height="22" /><rect x="348" y="316" width="14" height="22" />
+              <rect x="408" y="252" width="12" height="18" fill="#EAF0EE" /><rect x="425" y="252" width="12" height="18" fill="#EAF0EE" />
+              <rect x="276" y="180" width="12" height="18" /><rect x="296" y="180" width="12" height="18" />
+              <rect x="348" y="150" width="14" height="20" /><rect x="372" y="150" width="14" height="20" />
+              <rect x="426" y="120" width="12" height="18" /><rect x="444" y="120" width="12" height="18" />
+            </g>
+          </g>
+          <!-- carro del ascensor (lo anima CSS) -->
+          <g class="ascensor">
+            <rect x="-30" y="-34" width="60" height="40" rx="4" fill="#F2B807" stroke="#1B3B6F" stroke-width="4" />
+            <rect x="-20" y="-26" width="16" height="16" fill="#1B3B6F" /><rect x="4" y="-26" width="16" height="16" fill="#1B3B6F" />
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <!-- ===== CAFÉS DE LA SEMANA (etiquetas de carga) ===== -->
+    <section class="seccion" id="cafes" aria-labelledby="titulo-cafes">
+      <h2 id="titulo-cafes">Esta semana en el tostador</h2>
+      <p class="seccion__intro">Tres orígenes, tostados el martes 15. Cuando se acaba un lote, entra otro.</p>
+
+      <ul class="etiquetas">
+        <li class="etiqueta" style="--color: #E5737F">
+          <h3>Huila, Colombia</h3>
+          <p class="etiqueta__finca">Finca La Esperanza · familia Rojas</p>
+          <dl>
+            <div><dt>Altura</dt><dd>1.750 m</dd></div>
+            <div><dt>Proceso</dt><dd>Lavado</dd></div>
+            <div><dt>En la taza</dt><dd>Panela, mandarina, cacao</dd></div>
+          </dl>
+          <p class="etiqueta__precio">$9.900 <span>250 g</span></p>
+        </li>
+        <li class="etiqueta" style="--color: #F2B807">
+          <h3>Sidama, Etiopía</h3>
+          <p class="etiqueta__finca">Cooperativa Bensa</p>
+          <dl>
+            <div><dt>Altura</dt><dd>2.100 m</dd></div>
+            <div><dt>Proceso</dt><dd>Natural</dd></div>
+            <div><dt>En la taza</dt><dd>Arándano, jazmín, miel</dd></div>
+          </dl>
+          <p class="etiqueta__precio">$11.500 <span>250 g</span></p>
+        </li>
+        <li class="etiqueta" style="--color: #2F7D6D">
+          <h3>Cajamarca, Perú</h3>
+          <p class="etiqueta__finca">Asociación Valle del Chirinos</p>
+          <dl>
+            <div><dt>Altura</dt><dd>1.600 m</dd></div>
+            <div><dt>Proceso</dt><dd>Honey</dd></div>
+            <div><dt>En la taza</dt><dd>Durazno, almendra, caramelo</dd></div>
+          </dl>
+          <p class="etiqueta__precio">$9.400 <span>250 g</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== SUSCRIPCIÓN ===== -->
+    <section class="seccion suscripcion" id="suscripcion" aria-labelledby="titulo-suscripcion">
+      <div class="suscripcion__texto">
+        <h2 id="titulo-suscripcion">Arma tu suscripción</h2>
+        <p>Elegimos el origen por ti cada envío, según lo que esté mejor esa semana. Puedes pausar o cancelar cuando quieras desde el correo de confirmación.</p>
+      </div>
+
+      <form class="armador" id="armador">
+        <fieldset>
+          <legend>Cantidad por envío</legend>
+          <label><input type="radio" name="cantidad" value="250" checked /> 250 g</label>
+          <label><input type="radio" name="cantidad" value="500" /> 500 g</label>
+          <label><input type="radio" name="cantidad" value="1000" /> 1 kg</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Molienda</legend>
+          <label><input type="radio" name="molienda" value="Grano entero" checked /> Grano entero</label>
+          <label><input type="radio" name="molienda" value="Espresso" /> Espresso</label>
+          <label><input type="radio" name="molienda" value="Filtro (V60, Chemex)" /> Filtro</label>
+          <label><input type="radio" name="molienda" value="Prensa francesa" /> Prensa francesa</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cada cuánto</legend>
+          <label><input type="radio" name="frecuencia" value="2" checked /> Cada 2 semanas</label>
+          <label><input type="radio" name="frecuencia" value="1" /> Una vez al mes</label>
+        </fieldset>
+
+        <div class="resumen" aria-live="polite">
+          <p class="resumen__envio"><span id="precioEnvio">$9.900</span> por envío</p>
+          <p class="resumen__detalle" id="detalle">250 g en grano entero, cada 2 semanas · $19.800 al mes · despacho incluido</p>
+        </div>
+
+        <button type="submit" class="boton">Suscribirme</button>
+        <p class="confirmacion" id="confirmacion" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ===== VISITA ===== -->
+    <section class="seccion visita" id="visita" aria-labelledby="titulo-visita">
+      <h2 id="titulo-visita">Pasa a tomarte uno</h2>
+      <div class="visita__grilla">
+        <address>
+          Pasaje Las Gaviotas 48<br />
+          Cerro Alegre, Valparaíso<br />
+          <a href="mailto:hola@cerrotostado.cl">hola@cerrotostado.cl</a>
+        </address>
+        <dl class="horario">
+          <div><dt>Martes</dt><dd>Cerrado, estamos tostando</dd></div>
+          <div><dt>Miércoles a viernes</dt><dd>9:00 a 19:00</dd></div>
+          <div><dt>Sábado y domingo</dt><dd>10:00 a 18:00</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Cerro Tostado es una marca ficticia creada como proyecto de portafolio por <a href="https://github.com/bravo234">Gabriel V</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
